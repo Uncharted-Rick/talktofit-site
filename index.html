@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TalktoFit 3D Exercises</title>
+<meta name="description" content="680 exercises in 3D. Turn the body, slow it down, and see the common mistakes.">
+<meta property="og:title" content="TalktoFit 3D Exercises">
+<meta property="og:description" content="680 exercises in 3D, with common mistakes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23c8321f' stroke-width='5' d='M2 16h28M7 7v18M25 7v18'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
+</head>
+<body>
+<main>
+  <div id="top">
+    <h1 id="name">3D Exercises</h1>
+    <div id="sex" class="pair" role="group" aria-label="Body"><button data-sex="male">Male</button><button data-sex="female">Female</button></div>
+    <div id="muscles" class="chips" role="group" aria-label="Working muscles"></div>
+  </div>
+  <div id="view">
+    <canvas id="stage" aria-label="3D exercise. Drag to turn, scroll to zoom."></canvas>
+    <p id="message" role="status" hidden></p>
+    <button id="reset">Reset view</button>
+  </div>
+  <div id="controls">
+    <div id="forms">
+      <div id="form" class="pair" role="group" aria-label="Form"><button data-form="good">Correct form</button><button data-form="wrong">Wrong form</button></div>
+      <div id="mistakes" class="chips" role="group" aria-label="Common mistakes"></div>
+    </div>
+    <input id="time" type="range" min="0" value="0" aria-label="Frame">
+    <div id="transport">
+      <button id="previous" aria-label="Previous exercise">‹</button>
+      <button id="play">Pause</button>
+      <button id="next" aria-label="Next exercise">›</button>
+      <output id="frame"></output>
+      <select id="speed" aria-label="Speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      <button id="browse" aria-controls="library" aria-expanded="false">Exercises</button>
+    </div>
+  </div>
+</main>
+<aside id="library" aria-label="Exercise list">
+  <header>
+    <input id="search" type="search" placeholder="Search, e.g. pushup or rdl" aria-label="Search exercises" autocomplete="off">
+    <select id="muscle" aria-label="Muscle"><option value="">All muscles</option></select>
+    <button id="close">Close</button>
+    <p id="count" role="status"></p>
+  </header>
+  <ul id="list"></ul>
+  <footer>Not medical advice. <a href="https://github.com/cihataykas/talktofit-3d-exercises">Source on GitHub</a> · <a href="LICENSE">MIT license</a></footer>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
